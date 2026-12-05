@@ -1,0 +1,39 @@
+{
+  "name": "fletcher",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Dated FLOOR/TURBO series on tokenized stocks for Robinhood Chain: Solidity contracts, TypeScript SDK, web app and keeper",
+  "type": "module",
+  "scripts": {
+    "build": "forge build --root contracts && node scripts/extract-abis.mjs && pnpm -r build",
+    "test": "pnpm test:contracts && pnpm -r test && pnpm check:docs",
+    "test:contracts": "forge test --root contracts",
+    "test:fork": "forge test --root contracts --match-path 'test/fork/*'",
+    "check:docs": "node scripts/check-docs.mjs",
+    "abis": "node scripts/extract-abis.mjs",
+    "lint": "pnpm --filter @fletcher/sdk build && pnpm -r lint",
+    "dev": "pnpm --filter @fletcher/web dev"
+  },
+  "packageManager": "pnpm@10.32.1",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/nirholas/fletcher#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nirholas/fletcher.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nirholas/fletcher/issues"
+  },
+  "keywords": [
+    "robinhood-chain",
+    "tokenized-stocks",
+    "structured-products",
+    "leverage",
+    "solidity",
+    "foundry",
+    "uniswap-v4",
+    "typescript",
+    "sdk",
+    "viem"
+  ]
+}

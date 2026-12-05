@@ -1,0 +1,6 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+packages:
+  - "packages/*"
+  - "apps/*"
+overrides:
+  "ws@>=8.0.0 <8.23.0": "^8.23.1"

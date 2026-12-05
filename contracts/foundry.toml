@@ -1,0 +1,42 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+test = "test"
+script = "script"
+# Pinned to Uniswap v4-core's own pin. `PoolManager.sol` requires exactly 0.8.26, the launchpad links
+# against it in one compilation unit, and nothing in Fletcher needs a later compiler. Matching it
+# means the v4 code runs at the version Uniswap audited rather than one it was forced onto.
+solc = "0.8.26"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 800
+# v4-core's PoolManager does not fit through the IR pipeline's stack allocator (`memPtr is 1 too deep`
+# even with memoryguard on), and it is the build Uniswap ships and audits under the legacy pipeline.
+via_ir = false
+# The fixture test writes into packages/sdk/test so the SDK can be held to the contracts' own
+# arithmetic. Scoped to that one directory rather than granted repo-wide.
+fs_permissions = [{ access = "read-write", path = "../packages/sdk/test" }]
+bytecode_hash = "none"
+
+[profile.default.fuzz]
+runs = 512
+
+[profile.ci.fuzz]
+runs = 5000
+
+[fmt]
+line_length = 120
+
+[lint]
+# Time is load-bearing here: every deadline is a dated maturity, a settlement window, or a corporate
+# action's effectiveAt, measured in hours or days. Robinhood Chain is a single-sequencer Orbit
+# rollup, so there is no validator able to shop a timestamp and no window short enough for drift.
+exclude_lints = ["block-timestamp"]
+# The linter fires on casts in tests whose inputs came from `bound()` and cannot truncate. Annotating
+# each one buries the signal, so `src` is held to a zero-warning standard and tests are excluded.
+ignore = ["test/**/*.sol", "test/*.sol"]
+
+[rpc_endpoints]
+robinhood = "${RHC_RPC_URL}"
